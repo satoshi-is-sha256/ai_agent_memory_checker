@@ -33,7 +33,7 @@ inline std::vector<ProcessInfo> GetProcessTree(const std::string &target) {
     return processes;
 }
 
-inline DWORD FindMainChatGPTProcess(const std::vector<ProcessInfo> &allProcs) {
+inline DWORD FindMainClaudeProcess(const std::vector<ProcessInfo> &allProcs) {
     if (allProcs.empty()) return 0;
 
     for (const auto &proc : allProcs) {

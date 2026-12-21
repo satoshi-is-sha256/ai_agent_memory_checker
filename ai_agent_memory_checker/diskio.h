@@ -48,7 +48,7 @@ public:
             if (parsedResult.hasJson || !parsedResult.keywordsFound.empty()) {
                 std::string logDetails = "[PIPE-DATA-INSPECT] Suspicious Mojo IPC Payload Detected!\n" +
                 MojoPayloadParser::FormatParsedResult(parsedResult);
-                TimelineCorrelator::GetInstance().PushEvent(GetCurrentProcessId(), "ChatGPT.exe", TimelineCorrelator::TimelineCategory::SharedMemory, logDetails);
+                TimelineCorrelator::GetInstance().PushEvent(GetCurrentProcessId(), "Claude.exe", TimelineCorrelator::TimelineCategory::SharedMemory, logDetails);
             }
 
             if (data.find("prompt") != std::string::npos || data.find("user") != std::string::npos) {

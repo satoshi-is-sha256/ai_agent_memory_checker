@@ -797,7 +797,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
         );
 
         g_hEditProcessName = CreateWindowExW(
-            WS_EX_CLIENTEDGE, L"EDIT", L"ChatGPT.exe",
+            WS_EX_CLIENTEDGE, L"EDIT", L"Claude.exe",
             WS_VISIBLE | WS_CHILD | ES_AUTOHSCROLL,
             170, 12, 140, 25,
             hWnd, (HMENU)IDC_PROCESS_NAME_INPUT, nullptr, nullptr
@@ -944,7 +944,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
                 break;
             }
 
-            DWORD mainPid = FindMainChatGPTProcess(processTree);
+            DWORD mainPid = FindMainClaudeProcess(processTree);
             ss << "[+] Main Process identified: PID " << mainPid << "\n";
 
             CheckOpenHandles(mainPid);
@@ -1026,7 +1026,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     g_hWnd = CreateWindowExW(
         0,
         L"AIAgentMemoryCheckerClass",
-        L"AI Agent Memory Checker v1.87",
+        L"AI Agent Memory Checker v1.88",
         WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
         CW_USEDEFAULT, CW_USEDEFAULT, 1350, 520,
         nullptr, nullptr, hInstance, nullptr
